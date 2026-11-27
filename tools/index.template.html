@@ -143,6 +143,31 @@
   .diff .m{color:#c98a72}
   .diff .p{color:var(--sage)}
 
+  /* rag_im terminal demo */
+  .ragdemo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:2px 0 14px;min-width:0}
+  .term{background:#0c0e10;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+  .term-bar{display:flex;align-items:center;gap:6px;padding:8px 11px;border-bottom:1px solid rgba(255,255,255,.07);background:#111417}
+  .term-bar i{width:7px;height:7px;border-radius:50%;background:#2a2f34}
+  .term-bar i:first-child{background:#8b3f31}
+  .term-bar i:nth-child(2){background:#7a6428}
+  .term-bar i:nth-child(3){background:#3f6b51}
+  .term-bar span{margin-left:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .term-body{padding:12px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.7;min-width:0}
+  .term-body div{white-space:pre-wrap;overflow-wrap:anywhere}
+  .term-body .cmd{color:var(--ink)}
+  .term-body .cmd::before{content:"$ ";color:var(--accent)}
+  .term-body .ok{color:var(--sage)}
+  .term-body .warn{color:#c98a72}
+  .term-body .dim{color:var(--faint)}
+  .term-body .q{color:var(--ink)}
+  .term-body .cite{color:var(--sage)}
+  .term-foot{display:flex;flex-wrap:wrap;gap:6px;padding:9px 11px;border-top:1px solid rgba(255,255,255,.07);background:#111417}
+  .term-foot span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+  @media(max-width:760px){
+    .ragdemo{grid-template-columns:1fr}
+    .term-body{font-size:10.5px}
+  }
+
   /* states */
   .states{font-family:var(--mono);font-size:11px;line-height:1.45}
   .states div{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
@@ -202,7 +227,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <p class="eyebrow"><span class="who">Louis Tian</span><span class="open">Open to data engineering work</span></p>
+    <p class="eyebrow"><span class="who">Louis Tian</span><span class="open">Open to data/AI/platform engineering jobs</span></p>
     <h1>Formerly a data engineer at a quant firm.<br class="br-d">
       <em>Now independent, building with AI —<br class="br-d">
       accountable for what ships.</em></h1>
@@ -270,6 +295,52 @@
           </figure>
           <div class="stack"><span>Python</span><span>streaming</span><span>benchmarks</span></div>
           <div class="card-links"><a href="https://github.com/SleepAqua/tick-rollup">Source</a></div>
+        </article>
+
+        <article class="card wide">
+          <div class="card-top">
+            <h3><a href="https://github.com/SleepAqua/rag_im">rag_im</a></h3>
+            <span class="kind">Pipeline + RAG</span>
+          </div>
+          <p>
+            Snapshots government immigration pages, stores every section in SQLite and diffs
+            them paragraph by paragraph. Ask in plain English and get an answer cited back to
+            the exact passage — the model runs locally with <b>Qwen via llama.cpp</b>, or against
+            a cloud endpoint. A labelled retrieval eval and CI gate stop a model or chunking
+            change from quietly making search worse.
+          </p>
+          <div class="ragdemo">
+            <div class="term">
+              <div class="term-bar"><i></i><i></i><i></i><span>run</span></div>
+              <div class="term-body">
+                <div><span class="cmd">rag-im run</span></div>
+                <div><span class="ok">+ au_189</span> snapshot #2 · 1 added · 1 removed · 2 modified · 1 moved</div>
+                <div><span class="dim">  report: reports/au_189-2026-11-27.md</span></div>
+                <div> </div>
+                <div><span class="cmd">rag-im diff --source au_189</span></div>
+                <div><span class="dim">~ Changes from 1 July 2026</span></div>
+                <div><span class="warn">- minimum age ... 45</span></div>
+                <div><span class="ok">+ minimum age ... 40</span></div>
+              </div>
+              <div class="term-foot"><span>SQLite</span><span>hash diff</span><span>exit 0</span></div>
+            </div>
+            <div class="term">
+              <div class="term-bar"><i></i><i></i><i></i><span>ask</span></div>
+              <div class="term-body">
+                <div><span class="cmd">rag-im ask "What is the points requirement?"</span></div>
+                <div><span class="q">You need at least 67 points on the points test [1].</span></div>
+                <div><span class="cite">[1] AU · Skilled Independent visa — “Points requirement”</span></div>
+                <div><span class="dim">mode: llm · qwen3.5-2b (local)</span></div>
+              </div>
+              <div class="term-foot"><span>BM25 + RRF</span><span>cited passages</span><span>local Qwen</span></div>
+            </div>
+          </div>
+          <div class="figcap">offline fixture: two snapshots, one generated report, one cited answer · no hosted demo</div>
+          <div class="stack"><span>Python</span><span>SQLite</span><span>BM25 + RRF</span><span>local Qwen</span><span>retrieval eval</span></div>
+          <div class="card-links">
+            <a href="https://github.com/SleepAqua/rag_im">Source</a>
+            <a href="https://github.com/SleepAqua/rag_im/blob/main/README.md">How it works</a>
+          </div>
         </article>
 
         <article class="card wide">
@@ -345,28 +416,6 @@
             <a class="btn demo" href="demos/pacepulse/">Open the timer</a>
             <a href="https://github.com/SleepAqua/PacePulse">Source</a>
           </div>
-        </article>
-
-        <article class="card split wide-diff">
-          <div class="card-top">
-            <h3><a href="https://github.com/SleepAqua/rag_im">rag_im</a></h3>
-            <span class="kind">Local AI</span>
-          </div>
-          <p>
-            Snapshots government immigration pages, diffs them section by section, and answers
-            questions about the rules with citations back to the paragraph. Runs locally with
-            <b>no API key</b>, which is also why there is no hosted demo of this one.
-          </p>
-          <figure class="fig">
-            <p class="figcap top">one generated change report: 1 added · 1 removed · 2 modified · 1 moved</p>
-            <div class="diff">
-              <div class="c">Eligibility · modified</div>
-              <div class="m">- You must be under 45 years of age when you are invited.</div>
-              <div class="p">+ You must be under 40 years of age when you are invited.</div>
-            </div>
-          </figure>
-          <div class="stack"><span>Python</span><span>LlamaIndex</span><span>ChromaDB</span></div>
-          <div class="card-links"><a href="https://github.com/SleepAqua/rag_im">Source</a></div>
         </article>
 
       </div>
