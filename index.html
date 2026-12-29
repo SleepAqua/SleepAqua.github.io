@@ -50,7 +50,7 @@
   .topbar{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.78);
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .topbar-inner{max-width:1060px;margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .brand{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
   .brand i{width:8px;height:8px;background:var(--accent);border-radius:2px;display:block;flex:none}
   .nav{display:flex;align-items:center;gap:22px}
   .nav a{font-size:14px;color:var(--dim);transition:color .16s;padding:4px 0}
@@ -266,12 +266,20 @@
   }
   @media(max-width:560px){
     .topbar-inner{padding:0 18px}
-    .nav{gap:13px}
+    .topbar-inner{gap:12px}
+    .nav{gap:12px}
+    .brand{letter-spacing:.04em;gap:8px}
     .nav a{font-size:13px}
     .wrap{padding:0 18px}
     .hero{padding:56px 0 48px}
     .card{padding:22px 20px 20px}
     .card.wide{padding:22px 20px 20px}
+  }
+  @media(max-width:350px){
+    .nav{gap:9px}
+    .nav a{font-size:12px}
+    .brand i{display:none}
+    .brand{letter-spacing:0}
   }
   @media(max-width:520px){
     .facts{grid-template-columns:1fr}
@@ -284,7 +292,7 @@
   <div class="topbar-inner">
     <a class="brand" href="#top"><i></i>Louis Tian</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#experience">Experience</a>
+      <a href="#experience">Work</a>
       <a href="#data">Data</a>
       <a href="#apps">Apps</a>
       <a href="#games">Games</a>
@@ -322,7 +330,7 @@
 
     <section id="experience" aria-labelledby="experience-h">
       <div class="sec-head">
-        <div class="sec-title"><h2 id="experience-h">Experience</h2></div>
+        <div class="sec-title"><h2 id="experience-h">Work experience</h2></div>
         <p class="sec-note">The paid work. Its code belongs to the people who paid for it, so the projects below are separate.</p>
       </div>
       <div class="roles">
