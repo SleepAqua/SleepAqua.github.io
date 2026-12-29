@@ -106,7 +106,7 @@
   .role h3{margin:0;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
   .role .meta{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}
   .role ul{margin:0;padding:0;list-style:none}
-  .role li,.role .plain{margin:0;font-size:16px;line-height:1.6;color:var(--body);max-width:68ch}
+  .role li,.role .plain{text-wrap:pretty;margin:0;font-size:16px;line-height:1.6;color:var(--body);max-width:68ch}
   .role li + li{margin-top:12px}
   .role b{color:var(--ink);font-weight:600}
 
@@ -177,14 +177,14 @@
 
   /* rag_im terminal demo */
   .ragdemo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:2px 0 14px;min-width:0}
-  .term{background:#0b0d0f;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+  .term{background:#0b0d0f;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
   .term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.07);background:#101316}
   .term-bar i{width:7px;height:7px;border-radius:50%;background:#2a2f34}
   .term-bar i:first-child{background:#8b3f31}
   .term-bar i:nth-child(2){background:#7a6428}
   .term-bar i:nth-child(3){background:#3f6b51}
   .term-bar span{margin-left:4px;font-family:var(--mono);font-size:12px;color:var(--faint)}
-  .term-body{padding:12px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.7;min-width:0}
+  .term-body{flex:1;padding:12px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.7;min-width:0}
   .term-body div{white-space:pre-wrap;overflow-wrap:anywhere}
   .term-body .cmd{color:var(--ink)}
   .term-body .cmd::before{content:"$ ";color:var(--accent)}
@@ -335,7 +335,7 @@
     <section id="experience" aria-labelledby="experience-h">
       <div class="sec-head">
         <div class="sec-title"><h2 id="experience-h">Work experience</h2></div>
-        <p class="sec-note">The paid work. Its code belongs to the people who paid for it, so the projects below are separate.</p>
+        <p class="sec-note">None of this code is public. The projects below are.</p>
       </div>
       <div class="roles">
         <article class="role">
@@ -459,7 +459,7 @@
               <div class="term-foot"><span>BM25 + RRF</span><span>cited passages</span><span>local Qwen</span></div>
             </div>
           </div>
-          <div class="figcap">offline fixture: two snapshots, one generated report, one cited answer · no hosted demo</div>
+          <div class="figcap" style="margin-bottom:14px">offline fixture: two snapshots, one generated report, one cited answer · no hosted demo</div>
           <div class="stack"><span>Python</span><span>SQLite</span><span>BM25 + RRF</span><span>local Qwen</span><span>retrieval eval</span><span>135 tests</span></div>
           <div class="card-links">
             <a href="https://github.com/SleepAqua/rag_im">Source</a>
