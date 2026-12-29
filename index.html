@@ -74,6 +74,11 @@
   @media(max-width:760px){h1 br.br-d{display:none}}
   h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.012em;color:var(--accent)}
   .lede{margin:0;max-width:62ch;font-size:18px;line-height:1.66;color:var(--body)}
+  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:32px 0 0;font-size:16px}
+  .cta a{color:var(--body);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:5px}
+  .cta a:hover{color:var(--ink);text-decoration-color:var(--accent)}
+  .cta a.primary{padding:10px 20px;border-radius:8px;background:var(--accent);color:#17120a;font-weight:600;text-decoration:none}
+  .cta a.primary:hover{background:#efb465;color:#17120a}
   .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:46px 0 0;border-top:1px solid var(--line)}
   .facts div{padding:16px 20px 0 0;min-width:0}
   .facts div + div{border-left:1px solid var(--line);padding-left:20px}
@@ -300,11 +305,16 @@
       The work since has been the whole path, pipeline to app, with AI doing the parts it is good at
       and a person still answerable for the result.
     </p>
+    <div class="cta">
+      <a class="primary" href="mailto:louis.xiaxu.tian@gmail.com">Email me</a>
+      <a href="https://linkedin.com/in/xiaxu-tian">LinkedIn</a>
+      <a href="https://github.com/SleepAqua">GitHub</a>
+    </div>
     <dl class="facts">
-      <div><dt>Now</dt><dd>Independent developer</dd></div>
-      <div><dt>Focus</dt><dd>Market data · data quality · applied AI</dd></div>
-      <div><dt>Stack</dt><dd>Python · TypeScript · SQLite</dd></div>
-      <div><dt>Where</dt><dd>Perth · open to relocation</dd></div>
+      <div><dt>Scale</dt><dd>100+ TB market-data platform, team of five</dd></div>
+      <div><dt>Stack</dt><dd>Python, SQL, Spark, Airflow</dd></div>
+      <div><dt>Degree</dt><dd>MSc Statistics and Data Science, Edinburgh</dd></div>
+      <div><dt>Where</dt><dd>Perth, open to relocation</dd></div>
     </dl>
   </header>
 
@@ -700,6 +710,7 @@
     <div class="foot-row">
       <div class="foot-id"><i></i><div><b>Louis Tian</b><span>Data engineering &amp; independent software · Perth</span></div></div>
       <div class="foot-links">
+        <a href="mailto:louis.xiaxu.tian@gmail.com">louis.xiaxu.tian@gmail.com</a>
         <a href="https://github.com/SleepAqua">GitHub</a>
         <a href="https://linkedin.com/in/xiaxu-tian">LinkedIn</a>
       </div>
