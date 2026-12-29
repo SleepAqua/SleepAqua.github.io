@@ -89,6 +89,18 @@
 
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:58px}
 
+  /* ---------- experience ---------- */
+  .roles{padding-bottom:58px}
+  .role{display:grid;grid-template-columns:290px minmax(0,1fr);gap:10px 44px;padding:28px 0;border-top:1px solid var(--line)}
+  .role:first-child{border-top:0;padding-top:0}
+  .role:last-child{padding-bottom:0}
+  .role h3{margin:0;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+  .role .meta{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}
+  .role ul{margin:0;padding:0;list-style:none}
+  .role li,.role .plain{margin:0;font-size:16px;line-height:1.6;color:var(--body);max-width:68ch}
+  .role li + li{margin-top:12px}
+  .role b{color:var(--ink);font-weight:600}
+
   /* ---------- cards ---------- */
   .card{
     position:relative;display:flex;flex-direction:column;min-width:0;
@@ -244,6 +256,7 @@
     .sec-head{grid-template-columns:1fr}
     .sec-note{text-align:left}
     .stats{grid-template-columns:1fr}
+    .role{grid-template-columns:1fr;gap:16px}
     .stats div + div{border-left:0;border-top:1px solid var(--line);padding-left:0}
   }
   @media(max-width:560px){
@@ -266,6 +279,7 @@
   <div class="topbar-inner">
     <a class="brand" href="#top"><i></i>Louis Tian</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
       <a href="#data">Data</a>
       <a href="#apps">Apps</a>
       <a href="#games">Games</a>
@@ -295,6 +309,45 @@
   </header>
 
   <main>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <div class="sec-head">
+        <div class="sec-title"><h2 id="experience-h">Experience</h2></div>
+        <p class="sec-note">The paid work. Its code belongs to the people who paid for it, so the projects below are separate.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <div>
+            <h3>Independent data consultant</h3>
+            <p class="meta">Private quant clients, part-time<br>Jun 2023 to now</p>
+          </div>
+          <ul>
+            <li>Pipelines that turn raw market data from several sources into model-ready input for live trading decisions.</li>
+            <li>A fund-trend crawler with email alerts that runs on schedule with nobody touching it.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div>
+            <h3>Data engineer, then senior, then lead of a team of five</h3>
+            <p class="meta">Quant asset manager, Shanghai<br>Oct 2019 to Jun 2022, lead from Jun 2021<br>Followed by a paid 12-month non-compete</p>
+          </div>
+          <ul>
+            <li>Ran a distributed platform holding <b>100+ TB</b> of market data: A-shares, futures, options, indices and funds, from dozens of sources.</li>
+            <li>Built pre-market checks across every trading feed. Data reliability improved by <b>60%</b>.</li>
+            <li>Moved pandas scripts to PySpark and crontab jobs to Airflow. High-frequency retrieval time fell by <b>20%</b>.</li>
+            <li>Wrote the ETL framework new feeds were built on. Development time for a new one fell by <b>40%</b>.</li>
+            <li>As lead: roadmap, code review, on-call and delivery, and the main data contact for research, trading, operations and marketing.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div>
+            <h3>MSc Statistics and Data Science</h3>
+            <p class="meta">University of Edinburgh, 2019</p>
+          </div>
+          <p class="plain">Awarded with Merit, after a dual bachelor's degree in civil engineering.</p>
+        </article>
+      </div>
+    </section>
 
     <section id="data" aria-labelledby="data-h">
       <div class="sec-head">
