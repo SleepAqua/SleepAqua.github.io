@@ -514,11 +514,12 @@
           <p>
             Monte Carlo Yahtzee under full standard rules, bonuses included: 20,000 games per
             strategy and a standard error on every mean, so a gap between strategies is a gap and
-            not a lucky run.
+            not a lucky run. The optimal player is solved exactly by dynamic programming; its value,
+            253.97, is the ceiling the others are measured against.
           </p>
           <figure class="fig">
             <div class="figbody">{{SVG_GAPFILLER}}</div>
-            <p class="figcap">2,000 games per strategy · dot is the mean, bar is ±1 s.e.</p>
+            <p class="figcap">20,000 games per strategy, seed 0. Standard errors are smaller than the dots.</p>
           </figure>
           <div class="stack"><span>Python</span><span>statistics</span><span>Monte Carlo</span></div>
           <div class="card-links"><a href="https://github.com/SleepAqua/GapFiller">Source</a></div>

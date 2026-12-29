@@ -9,7 +9,7 @@ script needs is in this file; it writes index.html next to the repo root.
 
 Chart data, from actual runs (see each project's README):
   mahjong-mc  --games 2000 --policies greedy,defensive,defensive,defensive --seed 7
-  GapFiller   ./run.sh --rounds 2000 --workers 2   (2,000 per strategy, 10,000 games)
+  GapFiller   ./run.sh --rounds 20000 --workers 8 --optimal   (seed 0, 120,000 games)
 """
 import pathlib
 
@@ -63,32 +63,35 @@ def mahjong():
 
 
 def gapfiller():
-    """Mean score with one standard error, 2,000 games per strategy."""
+    """Mean score per strategy, 20,000 games each. Every s.e. is under half a point."""
     rows = [
-        ("upper_plan", 155.44, 1.28),
-        ("high_faces", 138.21, 0.94),
-        ("heuristic", 130.06, 1.38),
-        ("chase_yahtzee", 118.74, 0.86),
-        ("random", 110.49, 0.64),
+        ("optimal", 253.94, 0.42),
+        ("upper_plan", 157.40, 0.42),
+        ("high_faces", 138.40, 0.29),
+        ("heuristic", 131.21, 0.43),
+        ("chase_yahtzee", 119.23, 0.28),
+        ("random", 111.24, 0.20),
     ]
-    W, LEFT, LABEL_W, TOP, ROW_H, RIGHT_PAD = 440, 70, 76, 16, 24, 106
+    W, LEFT, LABEL_W, TOP, ROW_H, RIGHT_PAD = 440, 100, 88, 16, 24, 96
     plot_w = W - LEFT - RIGHT_PAD
-    vmin, vmax = 100.0, 160.0
-    px = lambda v: (v - vmin) / (vmax - vmin) * plot_w
+    vmin, vmax = 100.0, 260.0
+    scale = plot_w / (vmax - vmin)
+    px = lambda v: LEFT + (v - vmin) * scale
     body_h = ROW_H * len(rows)
     h = TOP + body_h + 20
-    out = [f'<svg viewBox="0 0 {W} {h}" role="img" aria-label="Mean score with one standard error, 2,000 games per strategy">']
-    for v in (100, 120, 140, 160):
-        x = LEFT + px(v)
+    out = [f'<svg viewBox="0 0 {W} {h}" role="img" aria-label="Mean Yahtzee score by strategy, 20,000 games each: optimal 253.94, upper_plan 157.40, high_faces 138.40, heuristic 131.21, chase_yahtzee 119.23, random 111.24">']
+    for v in (100, 140, 180, 220, 260):
+        x = px(v)
         out.append(f'<line x1="{x:.1f}" y1="{TOP-6}" x2="{x:.1f}" y2="{TOP+body_h-10}" stroke="{GRID}"/>')
         out.append(f'<text x="{x:.1f}" y="{TOP+body_h+8}" fill="{DIM}" font-size="8.5" '
                    f'font-family="{MONO}" text-anchor="middle">{v}</text>')
     for i, (name, mean, se) in enumerate(rows):
         y = TOP + i * ROW_H + 6
-        x = LEFT + px(mean)
+        x = px(mean)
         out.append(f'<text x="{LABEL_W}" y="{y+3}" fill="{INK}" font-size="9.5" '
                    f'font-family="{MONO}" text-anchor="end">{name}</text>')
-        out.append(f'<line x1="{x-px(se):.1f}" y1="{y}" x2="{x+px(se):.1f}" y2="{y}" '
+        # The error bar is a length, so it scales without the axis offset.
+        out.append(f'<line x1="{x-se*scale:.1f}" y1="{y}" x2="{x+se*scale:.1f}" y2="{y}" '
                    f'stroke="{CLAY}" stroke-width="3" opacity="0.55"/>')
         out.append(f'<circle cx="{x:.1f}" cy="{y}" r="3" fill="{SAGE}"/>')
         out.append(f'<text x="{W-2}" y="{y+3}" fill="{DIM}" font-size="8.5" '
