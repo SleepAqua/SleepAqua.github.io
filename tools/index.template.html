@@ -197,6 +197,9 @@
   .card.split > .card-top,.card.split > p,.card.split > .stack,.card.split > .card-links{grid-column:1}
   .card.split > .fig{grid-column:2;grid-row:1/5;margin:0}
   .card.split > .fig img{background:none;border-radius:8px}
+  .card.split > .promo{grid-column:1/-1;margin:18px 0 0;min-width:0}
+  .promo video{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--line);border-radius:10px;background:#020617}
+  .promo .figcap{margin-top:8px}
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px}
   .card.split.split-wide,.card.split.wide-diff{grid-template-columns:minmax(0,1fr) 430px}
@@ -416,6 +419,15 @@
             <a class="btn demo" href="demos/pacepulse/">Open the timer</a>
             <a href="https://github.com/SleepAqua/PacePulse">Source</a>
           </div>
+          <figure class="promo">
+            <video controls preload="metadata" playsinline width="1280" height="720"
+                   poster="assets/pacepulse-promo-poster.jpg"
+                   aria-label="PacePulse 20-second promo video">
+              <source src="assets/pacepulse-promo.mp4" type="video/mp4">
+              <a href="assets/pacepulse-promo.mp4">Download the promo video (MP4, 21 seconds)</a>
+            </video>
+            <figcaption class="figcap">20-second tour: HIIT, Muscle Training, Just A Timer, history and audio rewards</figcaption>
+          </figure>
         </article>
 
       </div>
