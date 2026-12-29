@@ -53,7 +53,7 @@
   .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
   .brand i{width:8px;height:8px;background:var(--accent);border-radius:2px;display:block;flex:none}
   .nav{display:flex;align-items:center;gap:22px}
-  .nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);transition:color .16s;padding:4px 0}
+  .nav a{font-size:14px;color:var(--dim);transition:color .16s;padding:4px 0}
   .nav a:hover{color:var(--ink)}
 
   /* ---------- hero ---------- */
@@ -61,7 +61,7 @@
   .eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 30px}
   .eyebrow .open{
     display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#b7c9b9;
+    font-size:13.5px;color:#b7c9b9;
     border:1px solid rgba(111,191,127,.26);border-radius:999px;padding:6px 13px 6px 11px;
     background:rgba(111,191,127,.07);
   }
@@ -77,14 +77,13 @@
   .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:46px 0 0;border-top:1px solid var(--line)}
   .facts div{padding:16px 20px 0 0;min-width:0}
   .facts div + div{border-left:1px solid var(--line);padding-left:20px}
-  .facts dt{margin:0 0 7px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-  .facts dd{margin:0;font-size:13.5px;line-height:1.5;color:var(--body)}
+  .facts dt{margin:0 0 5px;font-size:13px;color:var(--accent)}
+  .facts dd{margin:0;font-size:15px;line-height:1.5;color:var(--body)}
 
   /* ---------- sections ---------- */
   section{padding:70px 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:76px}
   .sec-head{display:grid;grid-template-columns:1fr auto;gap:10px 28px;align-items:baseline;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
   .sec-title{display:flex;align-items:center;gap:14px;min-width:0}
-  .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--accent);border:1px solid rgba(226,160,74,.32);border-radius:5px;padding:3px 7px;flex:none;line-height:1}
   h2{margin:0;font-size:27px;font-weight:500;letter-spacing:-.022em}
   .sec-note{margin:0;max-width:42ch;font-size:14px;line-height:1.55;color:var(--faint);text-align:right}
 
@@ -103,7 +102,7 @@
   .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
   .card h3{margin:0;font-size:17px;font-weight:500;letter-spacing:-.01em;font-family:var(--mono);color:var(--ink)}
   .card h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
-  .card .kind{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7f7a72;flex:none}
+  .card .kind{font-size:13px;color:var(--faint);flex:none}
   .card p{margin:0 0 18px;font-size:14.75px;line-height:1.66;color:var(--body)}
   .card p b{color:var(--ink);font-weight:500}
   .stack{margin-top:auto;display:flex;flex-wrap:wrap;gap:5px 0;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
@@ -132,9 +131,8 @@
     .figbody svg,.figbody img{min-width:420px}
     .figbody + .figcap::after{content:" · scroll →";color:var(--dim)}
   }
-  .figcap{margin:10px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--faint)}
-  .figcap.top{margin:0 0 9px}
-
+  .figcap,.card p.figcap{margin:10px 0 0;font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:0;color:var(--dim)}
+  
   /* gate bar */
   .gatebar{display:flex;gap:3px;height:10px;margin:6px 0 0}
   .gatebar i{display:block;height:100%;border-radius:3px}
@@ -147,7 +145,7 @@
   .kv div{padding:14px 12px 13px 0}
   .kv div + div{border-left:1px solid var(--line);padding-left:15px}
   .kv b{display:block;font-family:var(--mono);font-size:18px;font-weight:400;color:var(--ink);letter-spacing:-.02em}
-  .kv span{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);line-height:1.4}
+  .kv span{display:block;margin-top:4px;font-size:12.5px;color:var(--dim);line-height:1.4}
 
   /* diff */
   .diff{font-family:var(--mono);font-size:12px;line-height:1.75;background:#0b0d0f;border:1px solid var(--line);border-radius:11px;padding:11px 13px;overflow-x:auto;min-width:0}
@@ -164,7 +162,7 @@
   .term-bar i:first-child{background:#8b3f31}
   .term-bar i:nth-child(2){background:#7a6428}
   .term-bar i:nth-child(3){background:#3f6b51}
-  .term-bar span{margin-left:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .term-bar span{margin-left:4px;font-family:var(--mono);font-size:12px;color:var(--faint)}
   .term-body{padding:12px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.7;min-width:0}
   .term-body div{white-space:pre-wrap;overflow-wrap:anywhere}
   .term-body .cmd{color:var(--ink)}
@@ -175,10 +173,10 @@
   .term-body .q{color:var(--ink)}
   .term-body .cite{color:var(--sage)}
   .term-foot{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;border-top:1px solid rgba(255,255,255,.07);background:#101316}
-  .term-foot span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .term-foot span{font-family:var(--mono);font-size:11.5px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 
   /* states */
-  .states{font-family:var(--mono);font-size:11px;line-height:1.45}
+  .states{font-family:var(--mono);font-size:12px;line-height:1.45}
   .states div{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
   .states div:first-child{border-top:0}
   .states i{width:6px;height:6px;border-radius:50%;margin-top:5px;flex:none}
@@ -192,7 +190,7 @@
   .stats div{padding:18px 18px 16px 0}
   .stats div + div{border-left:1px solid var(--line);padding-left:20px}
   .stats dd{margin:0 0 5px;font-family:var(--mono);font-size:clamp(24px,2.8vw,32px);letter-spacing:-.03em;color:var(--ink)}
-  .stats dt{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+  .stats dt{margin:0 0 4px;font-size:13px;color:var(--accent)}
   .stats small{display:block;margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--faint)}
   .card.wide .fig{margin-bottom:20px}
 
@@ -224,10 +222,10 @@
   .foot-id i{width:9px;height:9px;background:var(--accent);border-radius:2px;display:block;flex:none}
   .foot-id b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink)}
   .foot-id span{display:block;margin-top:3px;font-size:12.5px;color:var(--faint)}
-  .foot-links{display:flex;gap:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+  .foot-links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14.5px}
   .foot-links a{color:var(--body);padding-bottom:2px;border-bottom:1px solid transparent;transition:color .16s,border-color .16s}
   .foot-links a:hover{color:var(--accent);border-bottom-color:rgba(226,160,74,.5)}
-  .foot-note{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--faint)}
+  .foot-note{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
 
   @media(max-width:860px){
     .card.split,.card.split.split-wide,.card.split.wide-diff{display:flex;flex-direction:column}
@@ -251,7 +249,7 @@
   @media(max-width:560px){
     .topbar-inner{padding:0 18px}
     .nav{gap:13px}
-    .nav a{font-size:10.5px;letter-spacing:.04em}
+    .nav a{font-size:13px}
     .wrap{padding:0 18px}
     .hero{padding:56px 0 48px}
     .card{padding:22px 20px 20px}
@@ -300,7 +298,7 @@
 
     <section id="data" aria-labelledby="data-h">
       <div class="sec-head">
-        <div class="sec-title"><span class="num">01</span><h2 id="data-h">Data engineering</h2></div>
+        <div class="sec-title"><h2 id="data-h">Data engineering</h2></div>
         <p class="sec-note">Pipelines, checks and market data. Synthetic or anonymised data throughout — no employer or client code.</p>
       </div>
       <div class="grid">
@@ -438,7 +436,7 @@
 
     <section id="apps" aria-labelledby="apps-h">
       <div class="sec-head">
-        <div class="sec-title"><span class="num">02</span><h2 id="apps-h">Apps</h2></div>
+        <div class="sec-title"><h2 id="apps-h">Apps</h2></div>
         <p class="sec-note">Things with a user on the other end, and no server behind them.</p>
       </div>
       <div class="grid one">
@@ -483,7 +481,7 @@
 
     <section id="games" aria-labelledby="games-h">
       <div class="sec-head">
-        <div class="sec-title"><span class="num">03</span><h2 id="games-h">Games &amp; simulations</h2></div>
+        <div class="sec-title"><h2 id="games-h">Games &amp; simulations</h2></div>
         <p class="sec-note">Monte Carlo, because one hand tells you nothing about a strategy.</p>
       </div>
       <div class="grid">
@@ -530,7 +528,7 @@
 
     <section id="tools" aria-labelledby="tools-h">
       <div class="sec-head">
-        <div class="sec-title"><span class="num">04</span><h2 id="tools-h">Tools</h2></div>
+        <div class="sec-title"><h2 id="tools-h">Tools</h2></div>
         <p class="sec-note">Small things that fix one specific annoyance, properly.</p>
       </div>
       <div class="grid">
